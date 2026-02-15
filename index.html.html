@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Ti ❤️</title>
+    <style>
+        :root {
+            --pink-bg: #ff85a1;
+            --dark-pink: #ff4d6d;
+            --code-bg: #0b1622;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: radial-gradient(circle, #ffb3c1, #ff85a1);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+        }
+
+        /* Contenedor principal */
+        .card-container {
+            width: 90%;
+            max-width: 400px;
+            background: white;
+            border-radius: 25px;
+            padding: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            text-align: center;
+            position: relative;
+        }
+
+        /* Estilo del Árbol de Corazones */
+        .tree-section {
+            height: 200px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            margin-bottom: 20px;
+        }
+
+        .tree-icon {
+            font-size: 100px;
+            position: relative;
+            animation: grow 2s ease-out;
+        }
+
+        @keyframes grow {
+            0% { transform: scale(0); }
+            100% { transform: scale(1); }
+        }
+
+        /* Textos */
+        h2 { color: var(--dark-pink); margin-bottom: 5px; font-size: 1.2rem; }
+        .quote { font-style: italic; color: #666; font-size: 0.9rem; margin-bottom: 20px; }
+
+        /* Estilo del Contador (Simulando el editor de código del video) */
+        .counter-box {
+            background: var(--code-bg);
+            color: #4cc9f0;
+            border-radius: 15px;
+            padding: 20px;
+            text-align: left;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.85rem;
+            line-height: 1.6;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.5);
+        }
+
+        .label { color: #f72585; font-weight: bold; }
+        .number { color: #4cc9f0; }
+        .unit { color: #fff; }
+
+        /* Animación de los latidos */
+        .heart-float {
+            position: absolute;
+            color: rgba(255, 77, 109, 0.3);
+            animation: float 4s infinite linear;
+            z-index: -1;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card-container">
+        <div class="tree-section">
+            <div class="tree-icon">🌳<div style="position:absolute; top:-20px; left:20px; font-size:40px;">🌸</div></div>
+        </div>
+
+        <h2>Para el amor de mi vida:</h2>
+        <p class="quote">"Si pudiera elegir un lugar seguro, sería a tu lado."</p>
+
+        <div class="counter-box">
+            <div><span class="label">Tiempo:</span> <span id="main-time" class="number"></span></div>
+            <hr style="border: 0.5px solid #333; margin: 10px 0;">
+            <div><span class="label">Días:</span> <span id="total-days" class="number"></span> <span class="unit">totales</span></div>
+            <div><span class="label">Horas:</span> <span id="total-hours" class="number"></span> <span class="unit">h</span></div>
+            <div><span class="label">Minutos:</span> <span id="total-mins" class="number"></span> <span class="unit">min</span></div>
+            <div><span class="label">Segundos:</span> <span id="total-secs" class="number"></span> <span class="unit">seg</span></div>
+        </div>
+        
+        <p style="color: var(--dark-pink); font-weight: bold; margin-top: 15px;">¡I Love You! ❤️</p>
+    </div>
+
+    <script>
+        // FECHA BASE: Ajustada para que hoy coincida con tus datos (aprox 4 años, 2 meses, 22 días atrás)
+        // Calculado a partir de hoy 14 de Feb 2026:
+        const startDate = new Date('2021-11-23T00:00:00');
+
+        function updateCounter() {
+            const now = new Date();
+            const diff = now - startDate;
+
+            // Cálculos de tiempo
+            const seconds = Math.floor(diff / 1000);
+            const minutes = Math.floor(seconds / 60);
+            const hours = Math.floor(minutes / 60);
+            const days = Math.floor(hours / 24);
+
+            // Cálculo exacto de Años, Meses, Días
+            let years = now.getFullYear() - startDate.getFullYear();
+            let months = now.getMonth() - startDate.getMonth();
+            let d = now.getDate() - startDate.getDate();
+
+            if (d < 0) {
+                months--;
+                d += new Date(now.getFullYear(), now.getMonth(), 0).getDate();
+            }
+            if (months < 0) {
+                years--;
+                months += 12;
+            }
+
+            // Inyectar en el HTML
+            document.getElementById('main-time').innerText = `${years} años, ${months} meses y ${d} días`;
+            document.getElementById('total-days').innerText = days.toLocaleString();
+            document.getElementById('total-hours').innerText = hours.toLocaleString();
+            document.getElementById('total-mins').innerText = minutes.toLocaleString();
+            document.getElementById('total-secs').innerText = seconds.toLocaleString();
+        }
+
+        // Crear corazones flotantes de fondo
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart-float');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.fontSize = (Math.random() * 20 + 10) + 'px';
+            heart.style.duration = (Math.random() * 3 + 2) + 's';
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 4000);
+        }
+
+        setInterval(updateCounter, 1000);
+        setInterval(createHeart, 300);
+        updateCounter();
+    </script>
+</body>
+</html>
